@@ -1,0 +1,88 @@
+import "package:flutter/material.dart";
+
+class LoginView extends StatefulWidget {
+  const LoginView({super.key});
+
+  @override
+  State<LoginView> createState() => _LoginViewState();
+}
+
+class _LoginViewState extends State<LoginView> {
+
+  
+  
+  bool passwordcache = true;
+
+void clickpourvoir() {
+  setState(() {
+    passwordcache = !passwordcache;
+  });
+}
+
+
+  @override
+  Widget build(BuildContext context) {
+     return Scaffold( //la structure d’une page
+      backgroundColor: Colors.white,
+      body: SafeArea( //safe area widget pour ne protéger ton contenu pour qu’il ne soit pas caché par : 
+      // la barre du haut du téléphone (barre d’état : batterie, réseau, heure)
+        child: SingleChildScrollView( //si la page est plus grande que l’écran, on peut la faire défiler avec le doigt.
+          padding: const EdgeInsets.all(24.0), //espace autour du contenu
+          child: Column( //column pour compiler plusieurs elemeent verticalement
+          // Row different de Column il compile horizontalement
+            crossAxisAlignment: CrossAxisAlignment.stretch, //contrôle l’alignement horizontal dans un column
+           //avec stretch cest contraire de center (widget tjbdo liya m3a raskom horizontalement)
+            children:  [
+              
+              SizedBox(height: 90),
+              Text(
+                'Connexion',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(height: 20),
+              TextField(
+                
+                keyboardType: TextInputType.emailAddress, // clavier adapté
+                decoration: InputDecoration(
+                  labelText: 'Nom dutilisateur',
+                  hintText: 'Nom dutilisateur',
+                  prefixIcon: const Icon(Icons.person),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12), // coins arrondis
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 20),
+              TextField(
+                obscureText: true, //cacher le mot de passe
+                keyboardType: TextInputType.visiblePassword, // clavier adapté
+                decoration: InputDecoration(
+                  labelText: 'Mot de passe',
+                  hintText: 'Mot de passe',
+                  prefixIcon: const Icon(Icons.lock),
+                  suffixIcon: IconButton
+                  (
+                  onPressed: clickpourvoir,
+                  icon: Icon(
+                  passwordcache ? Icons.visibility_off : Icons.visibility,
+                ),
+                ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12), // coins arrondis
+                  ),
+                ),
+              ),
+            ],
+          ),
+        )
+      ),
+     );
+      
+   
+  }
+}
